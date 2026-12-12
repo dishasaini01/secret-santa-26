@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --forest-deep: #173628;
+  --forest-mid: #1d4232;
+  --forest-light: #27533f;
+  --cream-card: #f5ece0;
+  --cream-soft: #efe3d2;
+  --ink-forest: #193b2c;
+  --ink-muted: #51665b;
+  --coral-twine: #e56b6b;
+  --stamp-blue: #8db9d2;
+}
+
+html,
+body {
+  background-color: var(--forest-deep);
+  color: #f7f3ea;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg-christmas-forest {
+  background: radial-gradient(
+    circle at 50% 0%,
+    #234c3a 0%,
+    #193b2c 48%,
+    #132d21 100%
+  );
+}
+
+.stationery-paper {
+  background-color: #fbf7f0;
+  background-image:
+    radial-gradient(rgba(25, 59, 44, 0.03) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(105vh) translateX(18px);
+    opacity: 0;
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.snowflake-dot {
+  animation: snowfall linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .snowflake-dot {
+    animation: none !important;
+  }
+}

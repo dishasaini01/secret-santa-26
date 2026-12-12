@@ -1,0 +1,47 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: dear-stranger-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/dear_stranger}
+    username: ${DATABASE_USERNAME:dishasaini}
+    password: ${DATABASE_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+app:
+  public-url: ${APP_PUBLIC_URL:http://localhost:3000}
+  allowed-origins:
+    - ${APP_PUBLIC_URL:http://localhost:3000}
+  submissions:
+    close-at: ${SUBMISSIONS_CLOSE_AT:2026-12-24T23:59:59Z}
+  delivery:
+    send-at: ${DELIVERY_SEND_AT:2026-12-25T08:00:00Z}
+    batch-size: 50
+    max-retries: 3
+  retention:
+    delete-at: ${RETENTION_DELETE_AT:2027-01-15T00:00:00Z}
+  email:
+    provider: ${EMAIL_PROVIDER:console}
+    from-address: ${EMAIL_FROM_ADDRESS:Dear Stranger <hello@dearstranger.christmas>}
+    resend-api-key: ${RESEND_API_KEY:}
+    brevo-api-key: ${BREVO_API_KEY:}
+  admin:
+    api-key: ${ADMIN_API_KEY:}
+  privacy:
+    hash-salt: ${EMAIL_HASH_SALT:dear-stranger-dev-salt-change-in-prod}
+  letter:
+    min-length: 100
+    max-length: 1000
+    note-to-self-max-length: 500
+  scheduler:
+    interval-ms: ${SCHEDULER_INTERVAL_MS:300000}
